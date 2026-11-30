@@ -6,6 +6,8 @@ import {
   SiTypescript,
   SiFirebase,
   SiMongodb,
+  SiPostgresql,
+  SiPrisma,
 } from "react-icons/si";
 import { FaNodeJs } from "react-icons/fa";
 import { TbBrandReactNative } from "react-icons/tb";
@@ -15,6 +17,8 @@ const stripItems = [
   { icon: SiNextdotjs, name: "Next.js" },
   { icon: SiTypescript, name: "TypeScript" },
   { icon: FaNodeJs, name: "Node.js" },
+  { icon: SiPostgresql, name: "PostgreSQL" },
+  { icon: SiPrisma, name: "Prisma" },
   { icon: SiFirebase, name: "Firebase" },
   { icon: SiMongodb, name: "MongoDB" },
   { icon: RiTailwindCssLine, name: "Tailwind CSS" },
@@ -120,8 +124,8 @@ const Hero = () => {
           </div>
 
           <p className="mt-3.5 text-xs sm:text-sm font-light leading-relaxed text-ink-muted">
-            Full Stack Developer crafting scalable web apps, real-time CRMs, and
-            modern e-commerce platforms.
+            Full Stack Developer crafting scalable web apps, real-time CRMs,
+            e-commerce platforms, and mobile apps.
           </p>
 
           <div className="mt-5">

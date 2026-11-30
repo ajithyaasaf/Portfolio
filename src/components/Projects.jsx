@@ -1,6 +1,6 @@
 import { PROJECTS } from "../constants";
 import { motion } from "framer-motion";
-import { FiExternalLink, FiGithub } from "react-icons/fi";
+import { FiExternalLink, FiGithub, FiLayers } from "react-icons/fi";
 
 const Projects = () => {
   return (
@@ -26,20 +26,29 @@ const Projects = () => {
           >
             {/* Project image */}
             <div className="w-full lg:w-48 flex-shrink-0">
-              {project.projectlink ? (
-                <a href={project.projectlink} target="_blank" rel="noopener noreferrer">
+              {project.image ? (
+                project.projectlink ? (
+                  <a href={project.projectlink} target="_blank" rel="noopener noreferrer">
+                    <img
+                      src={project.image}
+                      alt={`${project.title} screenshot`}
+                      className="w-full h-36 lg:h-32 rounded-xl border border-line object-cover transition-transform group-hover:scale-[1.02]"
+                    />
+                  </a>
+                ) : (
                   <img
                     src={project.image}
                     alt={`${project.title} screenshot`}
-                    className="w-full h-36 lg:h-32 rounded-xl border border-line object-cover transition-transform group-hover:scale-[1.02]"
+                    className="w-full h-36 lg:h-32 rounded-xl border border-line object-cover"
                   />
-                </a>
+                )
               ) : (
-                <img
-                  src={project.image}
-                  alt={`${project.title} screenshot`}
-                  className="w-full h-36 lg:h-32 rounded-xl border border-line object-cover"
-                />
+                <div className="flex h-36 lg:h-32 w-full flex-col items-center justify-center gap-2 rounded-xl border border-line bg-surface-subtle text-ink-muted">
+                  <FiLayers className="text-2xl text-accent" />
+                  <span className="text-[11px] font-medium tracking-wide uppercase text-ink-subtle">
+                    Full Stack System
+                  </span>
+                </div>
               )}
             </div>
 

@@ -1,5 +1,5 @@
 const RESUME_URL =
-  "https://drive.google.com/file/d/19yBbeOdj0x2NMz51ym_zQ35x84Zc9m3z/view?usp=drive_link";
+  "https://drive.google.com/file/d/1k8FpqmsNC6AM1xek93FHk32VXmDs1jNg/view?usp=drive_link";
 
 const Navbar = () => {
   const navLinks = [

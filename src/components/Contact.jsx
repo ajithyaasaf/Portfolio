@@ -7,7 +7,7 @@ const contactItems = [
   {
     icon: <FiMapPin className="text-ink-muted text-xl flex-shrink-0 mt-0.5" />,
     label: "Location",
-    value: "Anna Nagar, Chennai — Tamil Nadu",
+    value: "Anna Nagar, Chennai — Tamil Nadu, India",
     href: null,
   },
   {

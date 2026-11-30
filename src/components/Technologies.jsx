@@ -1,5 +1,15 @@
 import { RiReactjsLine, RiTailwindCssLine } from "react-icons/ri";
-import { SiMongodb, SiFigma, SiTypescript, SiFirebase, SiNextdotjs } from "react-icons/si";
+import {
+  SiMongodb,
+  SiTypescript,
+  SiFirebase,
+  SiNextdotjs,
+  SiPostgresql,
+  SiPrisma,
+  SiRedis,
+  SiDocker,
+  SiPython,
+} from "react-icons/si";
 import { FaNodeJs } from "react-icons/fa";
 import { TbBrandReactNative } from "react-icons/tb";
 import { DiNodejsSmall } from "react-icons/di";
@@ -24,11 +34,15 @@ const techs = [
   { icon: <SiTypescript className="text-7xl text-[#3178C6]" />, label: "TypeScript", duration: 3.5 },
   { icon: <FaNodeJs className="text-7xl text-[#6CC24A]" />, label: "Node.js", duration: 4 },
   { icon: <DiNodejsSmall className="text-7xl text-[#8CC84B]" />, label: "Express.js", duration: 4.5 },
-  { icon: <SiFirebase className="text-7xl text-[#FFCA28]" />, label: "Firebase", duration: 5 },
-  { icon: <SiMongodb className="text-7xl text-[#47A248]" />, label: "MongoDB", duration: 5.5 },
-  { icon: <RiTailwindCssLine className="text-7xl text-[#38BDF8]" />, label: "Tailwind CSS", duration: 6 },
-  { icon: <TbBrandReactNative className="text-7xl text-[#61DAFB]" />, label: "React Native", duration: 6.5 },
-  { icon: <SiFigma className="text-7xl text-[#F24E1E]" />, label: "Figma", duration: 7 },
+  { icon: <SiPostgresql className="text-7xl text-[#4169E1]" />, label: "PostgreSQL", duration: 5 },
+  { icon: <SiPrisma className="text-7xl text-white" />, label: "Prisma", duration: 5.5 },
+  { icon: <SiRedis className="text-7xl text-[#DC382D]" />, label: "Redis", duration: 6 },
+  { icon: <SiFirebase className="text-7xl text-[#FFCA28]" />, label: "Firebase", duration: 6.5 },
+  { icon: <SiMongodb className="text-7xl text-[#47A248]" />, label: "MongoDB", duration: 7 },
+  { icon: <TbBrandReactNative className="text-7xl text-[#61DAFB]" />, label: "React Native", duration: 3.2 },
+  { icon: <RiTailwindCssLine className="text-7xl text-[#38BDF8]" />, label: "Tailwind CSS", duration: 4.2 },
+  { icon: <SiDocker className="text-7xl text-[#2496ED]" />, label: "Docker", duration: 5.2 },
+  { icon: <SiPython className="text-7xl text-[#3776AB]" />, label: "Python", duration: 6.2 },
 ];
 
 const Technologies = () => {

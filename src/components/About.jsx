@@ -50,10 +50,10 @@ const About = () => {
             {[
               "React / Next.js",
               "Node.js / Express",
-              "Firebase / MongoDB",
-              "TypeScript",
-              "Tailwind CSS",
-              "Technical SEO",
+              "PostgreSQL / Prisma",
+              "React Native",
+              "Redis / BullMQ",
+              "Docker / TypeScript",
             ].map((skill) => (
               <span
                 key={skill}
