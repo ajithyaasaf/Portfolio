@@ -1,7 +1,9 @@
-import React from "react";
+import { useState } from "react";
 import { motion } from "framer-motion";
 import { FiMapPin, FiPhone, FiMail, FiLinkedin } from "react-icons/fi";
-import { FaGithub } from "react-icons/fa";
+import { FaGithub, FaWhatsapp } from "react-icons/fa";
+
+const WHATSAPP_NUMBER = "919361577742";
 
 const contactItems = [
   {
@@ -31,6 +33,24 @@ const contactItems = [
 ];
 
 const Contact = () => {
+  const [formData, setFormData] = useState({
+    name: "",
+    email: "",
+    message: "",
+  });
+
+  const handleChange = (e) => {
+    setFormData((prev) => ({ ...prev, [e.target.name]: e.target.value }));
+  };
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    const text = `Hi Ajith, I'm ${formData.name} (${formData.email}).\n\n${formData.message}`;
+    const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
+    window.open(url, "_blank", "noopener,noreferrer");
+    setFormData({ name: "", email: "", message: "" });
+  };
+
   return (
     <div className="border-b border-line pb-24" id="contact">
       <motion.h1
@@ -109,10 +129,12 @@ const Contact = () => {
           className="rounded-2xl border border-line bg-surface p-6"
         >
           <h3 className="text-lg font-semibold text-ink mb-5">Send a Message</h3>
-          <form action="https://formspree.io/f/xpzvkbjy" method="POST" className="space-y-4">
+          <form onSubmit={handleSubmit} className="space-y-4">
             <input
               type="text"
               name="name"
+              value={formData.name}
+              onChange={handleChange}
               placeholder="Your Name"
               required
               className="w-full rounded-lg border border-line bg-canvas px-4 py-3 text-sm text-ink placeholder-ink-subtle outline-none focus:border-accent-ring focus:ring-1 focus:ring-accent-ring transition-colors"
@@ -120,6 +142,8 @@ const Contact = () => {
             <input
               type="email"
               name="email"
+              value={formData.email}
+              onChange={handleChange}
               placeholder="Your Email"
               required
               className="w-full rounded-lg border border-line bg-canvas px-4 py-3 text-sm text-ink placeholder-ink-subtle outline-none focus:border-accent-ring focus:ring-1 focus:ring-accent-ring transition-colors"
@@ -127,15 +151,18 @@ const Contact = () => {
             <textarea
               name="message"
               rows={5}
+              value={formData.message}
+              onChange={handleChange}
               placeholder="Tell me about your project or opportunity..."
               required
               className="w-full rounded-lg border border-line bg-canvas px-4 py-3 text-sm text-ink placeholder-ink-subtle outline-none focus:border-accent-ring focus:ring-1 focus:ring-accent-ring transition-colors resize-none"
             />
             <button
               type="submit"
-              className="w-full rounded-lg bg-[#F4F4F5] px-6 py-3 text-sm font-semibold text-[#09090B] transition-all hover:bg-zinc-200 active:scale-[0.98]"
+              className="flex w-full items-center justify-center gap-2 rounded-lg bg-[#F4F4F5] px-6 py-3 text-sm font-semibold text-[#09090B] transition-all hover:bg-zinc-200 active:scale-[0.98]"
             >
-              Send Message
+              <FaWhatsapp className="text-base" />
+              Send via WhatsApp
             </button>
           </form>
         </motion.div>
