@@ -1,4 +1,4 @@
-import aboutImg from "../assets/Profile.jpg";
+import aboutImg from "../assets/hero-portrait.png";
 import { ABOUT_TEXT } from "../constants";
 import { motion } from "framer-motion";
 
@@ -22,9 +22,9 @@ const About = () => {
           transition={{ duration: 0.7 }}
           className="w-full lg:w-2/5 flex justify-center items-start lg:p-8"
         >
-          <div className="relative">
+          <div className="relative overflow-hidden rounded-2xl border border-line bg-surface shadow-2xl">
             <img
-              className="rounded-2xl w-full max-w-xs object-cover border border-line shadow-2xl"
+              className="w-full max-w-xs object-cover pt-4"
               src={aboutImg}
               alt="Ajith Kannan"
             />

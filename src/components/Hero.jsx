@@ -1,7 +1,12 @@
 import { motion } from "framer-motion";
 import heroPortrait from "../assets/hero-portrait.png";
 import { RiReactjsLine, RiTailwindCssLine } from "react-icons/ri";
-import { SiNextdotjs, SiTypescript, SiFirebase, SiMongodb } from "react-icons/si";
+import {
+  SiNextdotjs,
+  SiTypescript,
+  SiFirebase,
+  SiMongodb,
+} from "react-icons/si";
 import { FaNodeJs } from "react-icons/fa";
 import { TbBrandReactNative } from "react-icons/tb";
 
@@ -50,20 +55,20 @@ const Hero = () => {
       </div>
 
       {/* Main Stage */}
-      <div className="relative mx-auto flex w-full max-w-7xl flex-1 flex-col justify-between px-6 pt-4 sm:px-10 lg:pt-8">
+      <div className="relative mx-auto flex w-full max-w-7xl flex-1 flex-col justify-center lg:justify-between px-6 pt-4 sm:px-10 lg:pt-8">
         {/* Layer 1: Oversized Background Typography */}
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.65, ease: "easeOut" }}
-          className="relative z-10 text-center select-none"
+          className="relative z-10 -mt-8 sm:-mt-10 lg:mt-0 text-center select-none"
         >
           <h1 className="font-display text-[clamp(1.75rem,6.2vw,5.75rem)] font-normal uppercase leading-[0.98] tracking-[0.06em] text-ink whitespace-nowrap">
             AJITH KANNAN
           </h1>
 
-          {/* Desktop split role */}
-          <div className="mt-5 hidden lg:flex items-center justify-between px-1">
+          {/* Desktop split role — level with jawline/neck */}
+          <div className="mt-10 xl:mt-12 hidden lg:flex items-center justify-between px-1">
             <span className="font-display text-[clamp(1rem,2.1vw,1.95rem)] uppercase tracking-[0.18em] text-ink/85">
               FULL STACK
             </span>
@@ -78,32 +83,36 @@ const Hero = () => {
           </p>
         </motion.div>
 
-        {/* Layer 2: Foreground Transparent Portrait Cutout */}
+        {/* Layer 2: Foreground Transparent Portrait Cutout — locked to overlap headline */}
         <motion.div
           initial={{ opacity: 0, y: 28 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.75, delay: 0.15, ease: "easeOut" }}
-          className="pointer-events-none relative z-20 mx-auto -mt-2 w-64 sm:w-80 lg:absolute lg:bottom-0 lg:left-1/2 lg:mt-0 lg:w-auto lg:-translate-x-1/2"
+          className="pointer-events-none relative z-20 mx-auto mt-6 sm:mt-8 w-72 sm:w-80 lg:absolute lg:bottom-0 lg:left-1/2 lg:mt-0 lg:w-auto lg:-translate-x-1/2"
         >
-          <img
-            src={heroPortrait}
-            alt="Ajith Kannan — Full Stack Developer"
-            className="mx-auto h-auto w-full object-contain object-bottom lg:h-[min(570px,69vh)] lg:w-auto"
-            style={{
-              maskImage:
-                "linear-gradient(to bottom, black 62%, rgba(0,0,0,0.65) 82%, transparent 99%)",
-              WebkitMaskImage:
-                "linear-gradient(to bottom, black 62%, rgba(0,0,0,0.65) 82%, transparent 99%)",
-            }}
-          />
+          <div className="relative">
+            <img
+              src={heroPortrait}
+              alt="Ajith Kannan — Full Stack Developer"
+              className="mx-auto h-auto w-full object-contain object-top brightness-[0.88] contrast-[1.08] saturate-[0.94] sepia-[0.06] lg:h-[520px] xl:h-[580px] lg:w-auto"
+              style={{
+                maskImage:
+                  "linear-gradient(to bottom, black 54%, rgba(0,0,0,0.6) 76%, transparent 97%)",
+                WebkitMaskImage:
+                  "linear-gradient(to bottom, black 54%, rgba(0,0,0,0.6) 76%, transparent 97%)",
+              }}
+            />
+            {/* Subtle dark studio shadow blend over lower blazer */}
+            <div className="absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-canvas via-canvas/45 to-transparent" />
+          </div>
         </motion.div>
 
-        {/* Layer 3: Bottom-Left Intro & CTA */}
+        {/* Layer 3: Mid-Lower-Left Intro & CTA */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.65, delay: 0.3, ease: "easeOut" }}
-          className="relative z-30 -mt-8 pb-8 text-center lg:mt-auto lg:max-w-[270px] xl:max-w-[300px] lg:pb-12 lg:text-left"
+          className="relative z-30 -mt-12 sm:-mt-14 pb-6 text-center lg:mt-auto lg:max-w-[270px] xl:max-w-[300px] lg:pb-12 lg:text-left"
         >
           <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-3 py-1 text-[11px] font-medium text-ink-muted backdrop-blur-[2px]">
             <span className="h-1.5 w-1.5 rounded-full bg-status" />
@@ -126,8 +135,8 @@ const Hero = () => {
         </motion.div>
       </div>
 
-      {/* Layer 4: Bottom Monochrome Tech Strip */}
-      <div className="relative z-30 border-t border-white/[0.06] bg-canvas/80 py-4">
+      {/* Layer 4: Seamless Bottom Monochrome Tech Strip */}
+      <div className="relative z-30 py-5">
         <div
           className="mx-auto max-w-7xl overflow-hidden px-6 sm:px-10"
           style={{
