@@ -4,14 +4,14 @@ import { FiExternalLink, FiGithub } from "react-icons/fi";
 
 const Projects = () => {
   return (
-    <div className="border-b border-neutral-900 pb-16" id="projects">
+    <div className="border-b border-line pb-16" id="projects">
       <motion.h1
         whileInView={{ opacity: 1, y: 0 }}
         initial={{ opacity: 0, y: -20 }}
         transition={{ duration: 0.5 }}
-        className="my-20 text-center text-4xl"
+        className="my-20 text-center text-4xl font-semibold tracking-tight text-ink"
       >
-        Featured <span className="text-neutral-500">Projects</span>
+        Featured <span className="text-ink-subtle">Projects</span>
       </motion.h1>
 
       <div className="max-w-5xl mx-auto space-y-10">
@@ -22,7 +22,7 @@ const Projects = () => {
             initial={{ opacity: 0, y: 40 }}
             transition={{ duration: 0.6, delay: index * 0.1 }}
             viewport={{ once: true }}
-            className="group flex flex-col lg:flex-row gap-6 rounded-2xl border border-neutral-800 bg-neutral-900/50 p-6 backdrop-blur-sm transition-all hover:border-neutral-700"
+            className="group flex flex-col lg:flex-row gap-6 rounded-2xl border border-line bg-surface p-6 transition-colors hover:border-line-strong"
           >
             {/* Project image */}
             <div className="w-full lg:w-48 flex-shrink-0">
@@ -31,14 +31,14 @@ const Projects = () => {
                   <img
                     src={project.image}
                     alt={`${project.title} screenshot`}
-                    className="w-full h-36 lg:h-32 rounded-xl object-cover transition-transform group-hover:scale-[1.02]"
+                    className="w-full h-36 lg:h-32 rounded-xl border border-line object-cover transition-transform group-hover:scale-[1.02]"
                   />
                 </a>
               ) : (
                 <img
                   src={project.image}
                   alt={`${project.title} screenshot`}
-                  className="w-full h-36 lg:h-32 rounded-xl object-cover"
+                  className="w-full h-36 lg:h-32 rounded-xl border border-line object-cover"
                 />
               )}
             </div>
@@ -48,25 +48,23 @@ const Projects = () => {
               <div>
                 {/* Title + badge */}
                 <div className="flex flex-wrap items-center gap-3 mb-2">
-                  <h3 className="text-lg font-bold text-white">{project.title}</h3>
+                  <h3 className="text-lg font-bold text-ink">{project.title}</h3>
                   <span className={`rounded-full px-2.5 py-0.5 text-xs font-medium ${project.badge === "Client Project"
-                      ? "bg-purple-500/15 text-purple-400 border border-purple-500/30"
-                      : project.badge === "Personal Project"
-                        ? "bg-cyan-500/15 text-cyan-400 border border-cyan-500/30"
-                        : "bg-neutral-700/60 text-neutral-400 border border-neutral-600"
+                      ? "bg-accent-soft text-accent border border-accent/25"
+                      : "bg-surface-subtle text-ink-muted border border-line"
                     }`}>
                     {project.badge}
                   </span>
                 </div>
 
-                <p className="text-sm leading-relaxed text-neutral-400 mb-4">{project.description}</p>
+                <p className="text-sm leading-relaxed text-ink-muted mb-4">{project.description}</p>
 
                 {/* Tech tags */}
                 <div className="flex flex-wrap gap-2">
                   {project.technologies.map((tech, i) => (
                     <span
                       key={i}
-                      className="rounded-full bg-neutral-800 px-3 py-1 text-xs text-neutral-300 border border-neutral-700"
+                      className="rounded-full bg-surface-subtle px-3 py-1 text-xs text-ink-muted border border-line"
                     >
                       {tech}
                     </span>
@@ -81,7 +79,7 @@ const Projects = () => {
                     href={project.projectlink}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center gap-1.5 text-sm font-medium text-cyan-400 hover:text-cyan-300 transition-colors"
+                    className="flex items-center gap-1.5 text-sm font-medium text-accent hover:text-accent-hover transition-colors"
                   >
                     <FiExternalLink className="text-base" />
                     Live Demo
@@ -92,7 +90,7 @@ const Projects = () => {
                     href={project.githublink}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center gap-1.5 text-sm font-medium text-neutral-400 hover:text-white transition-colors"
+                    className="flex items-center gap-1.5 text-sm font-medium text-ink-muted hover:text-ink transition-colors"
                   >
                     <FiGithub className="text-base" />
                     Source Code

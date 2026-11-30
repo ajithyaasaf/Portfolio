@@ -9,14 +9,14 @@ const Navbar = () => {
   ];
 
   return (
-    <nav className="mb-16 flex flex-col sm:flex-row items-center justify-between py-6 border-b border-neutral-900">
+    <nav className="mb-16 flex flex-col sm:flex-row items-center justify-between py-6 border-b border-line">
       {/* Left — Nav Links */}
       <div className="flex flex-wrap items-center gap-6">
         {navLinks.map((link) => (
           <a
             key={link.label}
             href={link.href}
-            className="text-sm font-medium text-neutral-400 transition-colors duration-200 hover:text-cyan-400"
+            className="text-sm font-medium text-ink-muted transition-colors duration-200 hover:text-ink"
           >
             {link.label}
           </a>
@@ -27,7 +27,7 @@ const Navbar = () => {
       <div className="mt-4 sm:mt-0 flex items-center gap-5">
         <a
           href="mailto:ajithkannan.ag@gmail.com"
-          className="hidden sm:block text-sm text-neutral-400 hover:text-cyan-400 transition-colors duration-200"
+          className="hidden sm:block text-sm text-ink-muted hover:text-ink transition-colors duration-200"
         >
           ajithkannan.ag@gmail.com
         </a>
@@ -36,7 +36,7 @@ const Navbar = () => {
           target="_blank"
           rel="noopener noreferrer"
           aria-label="LinkedIn Profile"
-          className="text-xl text-blue-500 hover:text-blue-400 transition-colors duration-200"
+          className="text-xl text-ink-muted hover:text-ink transition-colors duration-200"
         >
           <FaLinkedin />
         </a>
@@ -45,7 +45,7 @@ const Navbar = () => {
           target="_blank"
           rel="noopener noreferrer"
           aria-label="GitHub Profile"
-          className="text-xl text-neutral-300 hover:text-white transition-colors duration-200"
+          className="text-xl text-ink-muted hover:text-ink transition-colors duration-200"
         >
           <FaGithub />
         </a>

@@ -23,7 +23,7 @@ const imgVariant = {
 
 const Hero = () => {
   return (
-    <div className="border-b border-neutral-900 pb-12 lg:mb-8">
+    <div className="border-b border-line pb-12 lg:mb-8">
       <div className="flex flex-wrap items-center">
         {/* Left — Text Content */}
         <div className="w-full lg:w-3/5">
@@ -33,9 +33,9 @@ const Hero = () => {
               variants={container(0)}
               initial="hidden"
               animate="visible"
-              className="mb-4 flex items-center gap-2 rounded-full border border-green-500/30 bg-green-500/10 px-4 py-1.5 text-sm text-green-400"
+              className="mb-5 flex items-center gap-2.5 rounded-full border border-line bg-surface px-3.5 py-1.5 text-xs font-medium text-ink-muted"
             >
-              <span className="h-2 w-2 rounded-full bg-green-400 animate-pulse" />
+              <span className="h-2 w-2 rounded-full bg-status" />
               Open to new opportunities
             </motion.div>
 
@@ -43,7 +43,7 @@ const Hero = () => {
               variants={container(0.1)}
               initial="hidden"
               animate="visible"
-              className="pb-4 text-5xl font-bold tracking-tight lg:mt-4 lg:text-7xl"
+              className="pb-3 text-5xl font-bold tracking-tight text-ink lg:mt-2 lg:text-7xl"
             >
               Ajith Kannan
             </motion.h1>
@@ -52,7 +52,7 @@ const Hero = () => {
               variants={container(0.4)}
               initial="hidden"
               animate="visible"
-              className="bg-gradient-to-r from-cyan-400 via-purple-400 to-pink-400 bg-clip-text text-2xl font-semibold tracking-tight text-transparent"
+              className="text-xl sm:text-2xl font-medium tracking-tight text-ink-muted"
             >
               Full Stack Developer · React · Next.js · Node.js
             </motion.span>
@@ -61,7 +61,7 @@ const Hero = () => {
               variants={container(0.7)}
               initial="hidden"
               animate="visible"
-              className="my-6 max-w-xl py-2 font-light leading-relaxed tracking-tight text-neutral-400"
+              className="my-6 max-w-xl py-2 font-normal leading-relaxed text-ink-muted"
             >
               {HERO_CONTENT}
             </motion.p>
@@ -77,14 +77,14 @@ const Hero = () => {
                 href="https://drive.google.com/file/d/19yBbeOdj0x2NMz51ym_zQ35x84Zc9m3z/view?usp=drive_link"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-2 rounded-lg bg-cyan-500 px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-cyan-500/20 transition-all hover:bg-cyan-400 hover:shadow-cyan-400/30"
+                className="flex items-center gap-2 rounded-lg bg-[#F4F4F5] px-6 py-3 text-sm font-semibold text-[#09090B] transition-colors hover:bg-zinc-200"
               >
                 <FaDownload className="text-xs" />
                 Download Resume
               </a>
               <a
                 href="#projects"
-                className="flex items-center gap-2 rounded-lg border border-neutral-700 px-6 py-3 text-sm font-semibold text-neutral-300 transition-all hover:border-cyan-500 hover:text-cyan-400"
+                className="flex items-center gap-2 rounded-lg border border-line-strong bg-surface px-6 py-3 text-sm font-semibold text-ink transition-colors hover:border-ink-subtle hover:bg-surface-hover"
               >
                 View Projects
                 <FaArrowRight className="text-xs" />
@@ -102,7 +102,7 @@ const Hero = () => {
                 href="https://www.linkedin.com/in/ajith-kannan-ab4175213/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-2 text-sm text-neutral-400 transition hover:text-blue-400"
+                className="flex items-center gap-2 text-sm text-ink-muted transition-colors hover:text-ink"
               >
                 <FaLinkedin className="text-lg" /> LinkedIn
               </a>
@@ -110,7 +110,7 @@ const Hero = () => {
                 href="https://github.com/ajithyaasaf"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-2 text-sm text-neutral-400 transition hover:text-white"
+                className="flex items-center gap-2 text-sm text-ink-muted transition-colors hover:text-ink"
               >
                 <FaGithub className="text-lg" /> GitHub
               </a>
@@ -126,12 +126,10 @@ const Hero = () => {
           className="w-full lg:w-2/5 flex justify-center mt-12 lg:mt-0"
         >
           <div className="relative">
-            {/* Glow ring */}
-            <div className="absolute inset-0 rounded-full bg-gradient-to-tr from-cyan-500 via-purple-500 to-pink-500 blur-2xl opacity-30 scale-110" />
             <img
               src={profileImg}
               alt="Ajith Kannan — Full Stack Developer"
-              className="relative z-10 w-56 h-56 lg:w-72 lg:h-72 rounded-full object-cover border-4 border-neutral-800 shadow-2xl"
+              className="relative z-10 w-56 h-56 lg:w-72 lg:h-72 rounded-full object-cover border border-line-strong ring-1 ring-white/10 ring-offset-4 ring-offset-canvas shadow-2xl"
             />
           </div>
         </motion.div>

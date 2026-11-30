@@ -9,20 +9,20 @@ const cardVariant = {
 
 const Experience = () => {
   return (
-    <div className="border-b border-neutral-800 pb-24" id="experience">
+    <div className="border-b border-line pb-24" id="experience">
       <motion.h1
         whileInView={{ opacity: 1, y: 0 }}
         initial={{ opacity: 0, y: -20 }}
         transition={{ duration: 0.5 }}
-        className="my-20 text-center text-4xl text-white"
+        className="my-20 text-center text-4xl font-semibold tracking-tight text-ink"
       >
-        Work <span className="text-neutral-500">Experience</span>
+        Work <span className="text-ink-subtle">Experience</span>
       </motion.h1>
 
       {/* Timeline */}
       <div className="relative max-w-4xl mx-auto">
         {/* Vertical line */}
-        <div className="absolute left-6 top-0 bottom-0 w-px bg-gradient-to-b from-cyan-500/50 via-purple-500/30 to-transparent hidden lg:block" />
+        <div className="absolute left-6 top-0 bottom-0 w-px bg-gradient-to-b from-line-strong via-line to-transparent hidden lg:block" />
 
         <div className="space-y-10">
           {EXPERIENCES.map((experience, index) => (
@@ -36,20 +36,20 @@ const Experience = () => {
             >
               {/* Timeline icon */}
               <div className="hidden lg:flex flex-col items-center flex-shrink-0">
-                <div className="z-10 flex h-12 w-12 items-center justify-center rounded-full border-2 border-cyan-500/50 bg-neutral-900 text-cyan-400 shadow-lg shadow-cyan-500/10">
+                <div className="z-10 flex h-12 w-12 items-center justify-center rounded-full border border-line-strong bg-surface text-ink">
                   <FiBriefcase className="text-lg" />
                 </div>
               </div>
 
               {/* Card */}
-              <div className="flex-1 rounded-xl border border-neutral-800 bg-neutral-900/60 p-6 shadow-lg backdrop-blur-sm hover:border-neutral-700 transition-all">
+              <div className="flex-1 rounded-xl border border-line bg-surface p-6 transition-colors hover:border-line-strong">
                 {/* Header */}
                 <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2 mb-4">
                   <div>
-                    <h2 className="text-xl font-bold text-white">{experience.role}</h2>
-                    <h3 className="text-sm font-medium text-cyan-400 mt-0.5">{experience.company}</h3>
+                    <h2 className="text-xl font-bold text-ink">{experience.role}</h2>
+                    <h3 className="text-sm font-medium text-accent mt-0.5">{experience.company}</h3>
                   </div>
-                  <span className="flex-shrink-0 rounded-full border border-neutral-700 bg-neutral-800 px-3 py-1 text-xs text-neutral-400">
+                  <span className="flex-shrink-0 rounded-full border border-line bg-surface-subtle px-3 py-1 text-xs text-ink-muted">
                     {experience.Month || experience.year}
                   </span>
                 </div>
@@ -57,8 +57,8 @@ const Experience = () => {
                 {/* Description */}
                 <ul className="mb-5 space-y-2">
                   {experience.description.split("\n").filter(l => l.trim()).map((line, i) => (
-                    <li key={i} className="flex gap-2 text-sm text-neutral-300 leading-relaxed">
-                      <span className="mt-1.5 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-cyan-400" />
+                    <li key={i} className="flex gap-2.5 text-sm text-ink-muted leading-relaxed">
+                      <span className="mt-2 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-ink-subtle" />
                       {line.trim()}
                     </li>
                   ))}
@@ -69,7 +69,7 @@ const Experience = () => {
                   {experience.technologies.map((tech, i) => (
                     <span
                       key={i}
-                      className="rounded-full bg-neutral-800 px-3 py-1 text-xs text-neutral-300 border border-neutral-700 hover:border-cyan-500/50 transition-colors"
+                      className="rounded-full bg-surface-subtle px-3 py-1 text-xs text-ink-muted border border-line hover:border-line-strong hover:text-ink transition-colors"
                     >
                       {tech}
                     </span>
