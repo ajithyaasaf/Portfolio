@@ -6,6 +6,10 @@ export default {
   ],
   theme: {
     extend: {
+      fontFamily: {
+        display: ['"Michroma"', "sans-serif"],
+        sans: ['"Poppins"', "sans-serif"],
+      },
       colors: {
         canvas: "#09090B",
         surface: {

@@ -11,12 +11,14 @@ import Footer from "./components/Footer";
 function App() {
   return (
     <div className="overflow-x-hidden bg-canvas text-ink antialiased selection:bg-accent/25 selection:text-ink">
-      {/* Subtle architectural top vignette */}
-      <div className="pointer-events-none fixed inset-0 -z-10 bg-[radial-gradient(ellipse_80%_50%_at_50%_-20%,rgba(255,255,255,0.03),transparent)]" />
-
-      <div className="container mx-auto px-8">
+      {/* Above-the-fold Hero Stage (Navbar + Hero full-bleed) */}
+      <div className="relative flex min-h-screen flex-col border-b border-line">
         <Navbar />
         <Hero />
+      </div>
+
+      {/* Main Content Sections */}
+      <div className="container mx-auto px-6 sm:px-8">
         <Stats />
         <About />
         <Technologies />
