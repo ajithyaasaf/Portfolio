@@ -13,7 +13,7 @@ export const HERO_CONTENT = `Full Stack Developer with 2 years of experience shi
 
 export const ABOUT_TEXT = `I'm Ajith Kannan — a Full Stack Developer based in Tamil Nadu, India, with 2 years of experience shipping production CRMs, e-commerce platforms, and mobile apps for clients in solar, insurance, retail, healthcare, and hospitality.
 
-At Godiva Tech Solutions (Oct 2024–Present), I've delivered 15+ production websites and enterprise systems. My work spans a solar-business CRM used daily by 200+ staff, a multi-role hotel management CRM, a cross-platform React Native dating app with real-time chat and OTA updates, and full-stack e-commerce platforms built with Next.js, Express.js, Prisma, and PostgreSQL.
+At Godiva Tech Solutions (Oct 2024–Present), I've delivered 15+ production websites and enterprise systems. My work spans an enterprise multi-branch solar CRM, a multi-role hotel management CRM, a cross-platform React Native dating app with real-time chat and OTA updates, and full-stack e-commerce platforms built with Next.js, Express.js, Prisma, and PostgreSQL.
 
 I hold a Master of Computer Applications (MCA, 2024) from Jamal Mohamed College and a B.Sc. in Computer Science (2021) from MIET Arts and Science College. I'm comfortable owning features end to end — from relational schema design and Redis/BullMQ background jobs to deployment on Vercel, Render, and Docker.
 
@@ -31,7 +31,7 @@ export const EXPERIENCES = [
     Month: "Oct 2024 – Present",
     role: "Full Stack Developer",
     company: "Godiva Tech Solutions · Madurai, Tamil Nadu",
-    description: `Architected and shipped a solar-business CRM used daily by 200+ staff, combining attendance with geofenced check-in, payroll, quotations, and invoicing in one platform that replaced spreadsheets and manual processes.
+    description: `Architected and shipped an enterprise multi-branch solar CRM combining attendance with geofenced check-in, payroll automation, quotations, and invoicing in one scalable platform that replaced spreadsheets and manual processes.
 Built a hotel management CRM covering bookings, room inventory, billing, and housekeeping, with role-based access for administrators, front desk, and staff.
 Developed a cross-platform mobile dating app with real-time chat, matching, push notifications, geolocation, and image uploads, using React Native, Node.js, Prisma, and PostgreSQL; implemented OTA updates to streamline mobile release and deployment workflows.
 Delivered 15+ production websites with React, Next.js, and Firebase, improving load performance and technical SEO.`,
@@ -66,10 +66,10 @@ export const PROJECTS = [
     title: "Solar CRM — Enterprise Operations",
     category: "CRMs",
     image: solarCrmImg,
-    badge: "CRM · 200+ Daily Staff",
+    badge: "CRM · Enterprise Operations",
     isHighlight: true,
     description:
-      "Enterprise CRM used daily by 200+ staff — combining geofenced check-in attendance, payroll automation, quotation management, and invoicing in one platform that replaced manual spreadsheets.",
+      "Scalable multi-branch enterprise CRM combining geofenced check-in attendance, payroll automation, quotation management, and invoicing in one unified platform that replaced manual spreadsheets.",
     projectlink: null,
     githublink: null,
     technologies: ["React", "TypeScript", "Node.js", "PostgreSQL", "Prisma"],
@@ -95,10 +95,10 @@ export const PROJECTS = [
     badge: "E-Commerce · Live",
     isHighlight: true,
     description:
-      "Full-featured kids fashion e-commerce storefront with structured product collections, cart and checkout flows, responsive mobile shopping UX, and fast client-side navigation.",
+      "SEO-optimised e-commerce storefront with Razorpay checkout, product and order management, and a full admin panel — built with Next.js server-side rendering, Express.js, Prisma, and PostgreSQL for fast indexed product pages.",
     projectlink: "https://orchids-main-frontend.vercel.app/",
     githublink: null,
-    technologies: ["React", "Next.js", "Tailwind CSS", "Node.js"],
+    technologies: ["Next.js", "Express.js", "Prisma", "PostgreSQL", "Razorpay", "Tailwind CSS"],
   },
   {
     title: "Bismi Chicken — Online Ordering",

@@ -6,7 +6,7 @@ import { FiExternalLink, FiGithub, FiLock, FiSmartphone } from "react-icons/fi";
 const CATEGORIES = ["All", "Websites", "CRMs", "Mobile Apps"];
 
 const DOMAINS = [
-  "Solar Energy · 200+ Staff CRM",
+  "Solar Energy · Enterprise CRM",
   "Insurance · 8+ Mos Production",
   "Hospitality · Hotel CRM",
   "Retail & E-Commerce",
