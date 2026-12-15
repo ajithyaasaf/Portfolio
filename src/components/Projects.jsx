@@ -62,8 +62,8 @@ const Projects = () => {
         })}
       </div>
 
-      {/* 2-Column Project Grid */}
-      <div className="mx-auto grid max-w-6xl grid-cols-1 gap-6 md:grid-cols-2">
+      {/* 2-Column Project Grid (Mobile & Desktop) */}
+      <div className="mx-auto grid max-w-6xl grid-cols-2 gap-3 md:gap-6">
         {filteredProjects.map((project, index) => (
           <motion.div
             key={project.title}
@@ -71,12 +71,12 @@ const Projects = () => {
             initial={{ opacity: 0, y: 24 }}
             transition={{ duration: 0.45, delay: (index % 2) * 0.08 }}
             viewport={{ once: true }}
-            className="group flex flex-col overflow-hidden rounded-2xl border border-line bg-surface transition-colors hover:border-line-strong"
+            className="group flex flex-col overflow-hidden rounded-xl md:rounded-2xl border border-line bg-surface transition-colors hover:border-line-strong"
           >
             {/* Preview Media */}
             <div className="relative aspect-video w-full overflow-hidden border-b border-line bg-surface-subtle">
               {project.mobileImages ? (
-                <div className="flex h-full w-full items-center justify-center gap-2.5 sm:gap-3.5 bg-[radial-gradient(ellipse_at_center,rgba(255,255,255,0.05),transparent_72%)] px-4 py-3">
+                <div className="flex h-full w-full items-center justify-center gap-1 sm:gap-2 md:gap-3.5 bg-[radial-gradient(ellipse_at_center,rgba(255,255,255,0.05),transparent_72%)] px-2 py-2 md:px-4 md:py-3">
                   {project.mobileImages.map((screen, idx) => (
                     <img
                       key={idx}
@@ -84,7 +84,7 @@ const Projects = () => {
                       alt={`${project.title} screen ${idx + 1}`}
                       loading="lazy"
                       decoding="async"
-                      className="h-full w-auto rounded-lg border border-white/15 object-cover shadow-lg transition-transform duration-300 group-hover:scale-[1.03]"
+                      className="h-full w-auto rounded md:rounded-lg border border-white/15 object-cover shadow-lg transition-transform duration-300 group-hover:scale-[1.03]"
                     />
                   ))}
                 </div>
@@ -114,15 +114,15 @@ const Projects = () => {
                   />
                 )
               ) : (
-                <div className="flex h-full w-full flex-col items-center justify-center gap-2.5 px-6 text-center">
-                  <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-line-strong bg-surface text-accent">
-                    <FiSmartphone className="text-xl" />
+                <div className="flex h-full w-full flex-col items-center justify-center gap-1.5 md:gap-2.5 px-2 md:px-6 text-center">
+                  <div className="flex h-8 w-8 md:h-11 md:w-11 items-center justify-center rounded-lg md:rounded-xl border border-line-strong bg-surface text-accent">
+                    <FiSmartphone className="text-base md:text-xl" />
                   </div>
                   <div>
-                    <p className="text-xs font-medium uppercase tracking-wider text-ink-muted">
-                      React Native Application
+                    <p className="text-[10px] md:text-xs font-medium uppercase tracking-wider text-ink-muted">
+                      React Native App
                     </p>
-                    <p className="mt-0.5 text-[11px] text-ink-subtle">
+                    <p className="hidden md:block mt-0.5 text-[11px] text-ink-subtle">
                       Mobile UI screenshots coming soon
                     </p>
                   </div>
@@ -131,12 +131,14 @@ const Projects = () => {
             </div>
 
             {/* Card Body */}
-            <div className="flex flex-1 flex-col justify-between p-6">
+            <div className="flex flex-1 flex-col justify-between p-3 sm:p-4 md:p-6">
               <div>
-                <div className="mb-2.5 flex flex-wrap items-center justify-between gap-2">
-                  <h3 className="text-lg font-bold text-ink">{project.title}</h3>
+                <div className="mb-1.5 md:mb-2.5 flex flex-wrap items-center justify-between gap-1.5 md:gap-2">
+                  <h3 className="text-xs sm:text-sm md:text-lg font-bold leading-snug text-ink">
+                    {project.title}
+                  </h3>
                   <span
-                    className={`rounded-full px-2.5 py-0.5 text-[11px] font-medium ${
+                    className={`rounded-full px-2 py-0.5 md:px-2.5 text-[9px] md:text-[11px] font-medium ${
                       project.isHighlight
                         ? "border border-accent/25 bg-accent-soft text-accent"
                         : "border border-line bg-surface-subtle text-ink-muted"
@@ -146,15 +148,15 @@ const Projects = () => {
                   </span>
                 </div>
 
-                <p className="mb-4 text-sm leading-relaxed text-ink-muted">
+                <p className="mb-3 md:mb-4 line-clamp-3 md:line-clamp-none text-[11px] sm:text-xs md:text-sm leading-relaxed text-ink-muted">
                   {project.description}
                 </p>
 
-                <div className="flex flex-wrap gap-1.5">
+                <div className="flex flex-wrap gap-1 md:gap-1.5">
                   {project.technologies.map((tech, i) => (
                     <span
                       key={i}
-                      className="rounded-full border border-line bg-surface-subtle px-2.5 py-0.5 text-xs text-ink-muted"
+                      className="rounded-full border border-line bg-surface-subtle px-2 py-0.5 md:px-2.5 text-[10px] md:text-xs text-ink-muted"
                     >
                       {tech}
                     </span>
@@ -163,15 +165,15 @@ const Projects = () => {
               </div>
 
               {/* Footer Links */}
-              <div className="mt-5 flex items-center gap-4 border-t border-line/70 pt-4">
+              <div className="mt-3 md:mt-5 flex flex-wrap items-center gap-3 md:gap-4 border-t border-line/70 pt-2.5 md:pt-4">
                 {project.projectlink && (
                   <a
                     href={project.projectlink}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center gap-1.5 text-sm font-medium text-accent transition-colors hover:text-accent-hover"
+                    className="flex items-center gap-1 md:gap-1.5 text-xs md:text-sm font-medium text-accent transition-colors hover:text-accent-hover"
                   >
-                    <FiExternalLink className="text-base" />
+                    <FiExternalLink className="text-xs md:text-base" />
                     Live Demo
                   </a>
                 )}
@@ -180,16 +182,18 @@ const Projects = () => {
                     href={project.githublink}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center gap-1.5 text-sm font-medium text-ink-muted transition-colors hover:text-ink"
+                    className="flex items-center gap-1 md:gap-1.5 text-xs md:text-sm font-medium text-ink-muted transition-colors hover:text-ink"
                   >
-                    <FiGithub className="text-base" />
+                    <FiGithub className="text-xs md:text-base" />
                     Source Code
                   </a>
                 )}
                 {!project.projectlink && !project.githublink && (
-                  <span className="flex items-center gap-1.5 text-xs font-medium text-ink-subtle">
-                    <FiLock className="text-xs" />
-                    {project.statusNote || "Private / Client System (NDA)"}
+                  <span className="flex items-center gap-1 md:gap-1.5 text-[10px] md:text-xs font-medium text-ink-subtle">
+                    <FiLock className="text-[10px] md:text-xs flex-shrink-0" />
+                    <span className="truncate">
+                      {project.statusNote || "Private / Client System (NDA)"}
+                    </span>
                   </span>
                 )}
               </div>
