@@ -8,6 +8,9 @@ import dating1 from "../assets/projects/dating application/1.png";
 import dating2 from "../assets/projects/dating application/2.png";
 import dating3 from "../assets/projects/dating application/3.png";
 import dating4 from "../assets/projects/dating application/4.png";
+import homeClean1 from "../assets/projects/Home clean/1.jpeg";
+import homeClean2 from "../assets/projects/Home clean/2.jpeg";
+import homeClean3 from "../assets/projects/Home clean/3.jpeg";
 
 export const HERO_CONTENT = `Full Stack Developer with 2 years of experience shipping production CRMs, e-commerce platforms, and mobile apps for clients in solar, insurance, retail, healthcare, and hospitality. Comfortable owning features end to end, from database design and API development to deployment.`;
 
@@ -130,6 +133,7 @@ export const PROJECTS = [
     title: "HomeClean — On-Demand Services App",
     category: "Mobile Apps",
     image: null,
+    mobileImages: [homeClean1, homeClean2, homeClean3],
     badge: "Mobile App · React Native",
     isHighlight: true,
     description:
