@@ -27,6 +27,8 @@ const About = () => {
               className="w-full max-w-xs object-cover pt-4"
               src={aboutImg}
               alt="Ajith Kannan"
+              loading="lazy"
+              decoding="async"
             />
           </div>
         </motion.div>

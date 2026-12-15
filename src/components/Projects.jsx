@@ -1,79 +1,160 @@
+import { useState } from "react";
 import { PROJECTS } from "../constants";
 import { motion } from "framer-motion";
-import { FiExternalLink, FiGithub, FiLayers } from "react-icons/fi";
+import { FiExternalLink, FiGithub, FiLock, FiSmartphone } from "react-icons/fi";
+
+const CATEGORIES = ["All", "Websites", "CRMs", "Mobile Apps"];
+
+const DOMAINS = [
+  "Solar Energy · 200+ Staff CRM",
+  "Insurance · 8+ Mos Production",
+  "Hospitality · Hotel CRM",
+  "Retail & E-Commerce",
+  "Travel & Food Ordering",
+  "Healthcare & Mobile Apps",
+];
 
 const Projects = () => {
+  const [activeTab, setActiveTab] = useState("All");
+
+  const filteredProjects =
+    activeTab === "All"
+      ? PROJECTS
+      : PROJECTS.filter((p) => p.category === activeTab);
+
+  const getCount = (cat) =>
+    cat === "All"
+      ? PROJECTS.length
+      : PROJECTS.filter((p) => p.category === cat).length;
+
   return (
-    <div className="border-b border-line pb-16" id="projects">
+    <div className="border-b border-line pb-20" id="projects">
       <motion.h1
         whileInView={{ opacity: 1, y: 0 }}
         initial={{ opacity: 0, y: -20 }}
         transition={{ duration: 0.5 }}
-        className="my-20 text-center text-4xl font-semibold tracking-tight text-ink"
+        className="mt-20 mb-8 text-center text-4xl font-semibold tracking-tight text-ink"
       >
         Featured <span className="text-ink-subtle">Projects</span>
       </motion.h1>
 
-      <div className="max-w-5xl mx-auto space-y-10">
-        {PROJECTS.map((project, index) => (
+      {/* Category Filter Tabs */}
+      <div className="mb-10 flex flex-wrap items-center justify-center gap-2">
+        {CATEGORIES.map((category) => {
+          const isActive = activeTab === category;
+          return (
+            <button
+              key={category}
+              type="button"
+              onClick={() => setActiveTab(category)}
+              className={`rounded-full px-4 py-1.5 text-xs sm:text-sm font-medium transition-colors ${
+                isActive
+                  ? "bg-[#F4F4F5] text-[#09090B]"
+                  : "border border-line bg-surface text-ink-muted hover:border-line-strong hover:text-ink"
+              }`}
+            >
+              {category}{" "}
+              <span className={isActive ? "text-[#09090B]/70" : "text-ink-subtle"}>
+                ({getCount(category)})
+              </span>
+            </button>
+          );
+        })}
+      </div>
+
+      {/* 2-Column Project Grid */}
+      <div className="mx-auto grid max-w-6xl grid-cols-1 gap-6 md:grid-cols-2">
+        {filteredProjects.map((project, index) => (
           <motion.div
-            key={index}
+            key={project.title}
             whileInView={{ opacity: 1, y: 0 }}
-            initial={{ opacity: 0, y: 40 }}
-            transition={{ duration: 0.6, delay: index * 0.1 }}
+            initial={{ opacity: 0, y: 24 }}
+            transition={{ duration: 0.45, delay: (index % 2) * 0.08 }}
             viewport={{ once: true }}
-            className="group flex flex-col lg:flex-row gap-6 rounded-2xl border border-line bg-surface p-6 transition-colors hover:border-line-strong"
+            className="group flex flex-col overflow-hidden rounded-2xl border border-line bg-surface transition-colors hover:border-line-strong"
           >
-            {/* Project image */}
-            <div className="w-full lg:w-48 flex-shrink-0">
-              {project.image ? (
+            {/* Preview Media */}
+            <div className="relative aspect-video w-full overflow-hidden border-b border-line bg-surface-subtle">
+              {project.mobileImages ? (
+                <div className="flex h-full w-full items-center justify-center gap-2.5 sm:gap-3.5 bg-[radial-gradient(ellipse_at_center,rgba(255,255,255,0.05),transparent_72%)] px-4 py-3">
+                  {project.mobileImages.map((screen, idx) => (
+                    <img
+                      key={idx}
+                      src={screen}
+                      alt={`${project.title} screen ${idx + 1}`}
+                      loading="lazy"
+                      decoding="async"
+                      className="h-full w-auto rounded-lg border border-white/15 object-cover shadow-lg transition-transform duration-300 group-hover:scale-[1.03]"
+                    />
+                  ))}
+                </div>
+              ) : project.image ? (
                 project.projectlink ? (
-                  <a href={project.projectlink} target="_blank" rel="noopener noreferrer">
+                  <a
+                    href={project.projectlink}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="block h-full w-full"
+                  >
                     <img
                       src={project.image}
-                      alt={`${project.title} screenshot`}
-                      className="w-full h-36 lg:h-32 rounded-xl border border-line object-cover transition-transform group-hover:scale-[1.02]"
+                      alt={`${project.title} preview`}
+                      loading="lazy"
+                      decoding="async"
+                      className="h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.03]"
                     />
                   </a>
                 ) : (
                   <img
                     src={project.image}
-                    alt={`${project.title} screenshot`}
-                    className="w-full h-36 lg:h-32 rounded-xl border border-line object-cover"
+                    alt={`${project.title} preview`}
+                    loading="lazy"
+                    decoding="async"
+                    className="h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.03]"
                   />
                 )
               ) : (
-                <div className="flex h-36 lg:h-32 w-full flex-col items-center justify-center gap-2 rounded-xl border border-line bg-surface-subtle text-ink-muted">
-                  <FiLayers className="text-2xl text-accent" />
-                  <span className="text-[11px] font-medium tracking-wide uppercase text-ink-subtle">
-                    Full Stack System
-                  </span>
+                <div className="flex h-full w-full flex-col items-center justify-center gap-2.5 px-6 text-center">
+                  <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-line-strong bg-surface text-accent">
+                    <FiSmartphone className="text-xl" />
+                  </div>
+                  <div>
+                    <p className="text-xs font-medium uppercase tracking-wider text-ink-muted">
+                      React Native Application
+                    </p>
+                    <p className="mt-0.5 text-[11px] text-ink-subtle">
+                      Mobile UI screenshots coming soon
+                    </p>
+                  </div>
                 </div>
               )}
             </div>
 
-            {/* Project info */}
-            <div className="flex flex-1 flex-col justify-between">
+            {/* Card Body */}
+            <div className="flex flex-1 flex-col justify-between p-6">
               <div>
-                {/* Title + badge */}
-                <div className="flex flex-wrap items-center gap-3 mb-2">
+                <div className="mb-2.5 flex flex-wrap items-center justify-between gap-2">
                   <h3 className="text-lg font-bold text-ink">{project.title}</h3>
-                  <span className={`rounded-full px-2.5 py-0.5 text-xs font-medium ${project.badge === "Client Project"
-                      ? "bg-accent-soft text-accent border border-accent/25"
-                      : "bg-surface-subtle text-ink-muted border border-line"
-                    }`}>
+                  <span
+                    className={`rounded-full px-2.5 py-0.5 text-[11px] font-medium ${
+                      project.isHighlight
+                        ? "border border-accent/25 bg-accent-soft text-accent"
+                        : "border border-line bg-surface-subtle text-ink-muted"
+                    }`}
+                  >
                     {project.badge}
                   </span>
                 </div>
 
-                <p className="text-sm leading-relaxed text-ink-muted mb-4">{project.description}</p>
+                <p className="mb-4 text-sm leading-relaxed text-ink-muted">
+                  {project.description}
+                </p>
 
-                {/* Tech tags */}
-                <div className="flex flex-wrap gap-2">
+                <div className="flex flex-wrap gap-1.5">
                   {project.technologies.map((tech, i) => (
                     <span
                       key={i}
-                      className="rounded-full bg-surface-subtle px-3 py-1 text-xs text-ink-muted border border-line"
+                      className="rounded-full border border-line bg-surface-subtle px-2.5 py-0.5 text-xs text-ink-muted"
                     >
                       {tech}
                     </span>
@@ -81,14 +162,14 @@ const Projects = () => {
                 </div>
               </div>
 
-              {/* Action links */}
-              <div className="mt-4 flex gap-4">
+              {/* Footer Links */}
+              <div className="mt-5 flex items-center gap-4 border-t border-line/70 pt-4">
                 {project.projectlink && (
                   <a
                     href={project.projectlink}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center gap-1.5 text-sm font-medium text-accent hover:text-accent-hover transition-colors"
+                    className="flex items-center gap-1.5 text-sm font-medium text-accent transition-colors hover:text-accent-hover"
                   >
                     <FiExternalLink className="text-base" />
                     Live Demo
@@ -99,16 +180,39 @@ const Projects = () => {
                     href={project.githublink}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center gap-1.5 text-sm font-medium text-ink-muted hover:text-ink transition-colors"
+                    className="flex items-center gap-1.5 text-sm font-medium text-ink-muted transition-colors hover:text-ink"
                   >
                     <FiGithub className="text-base" />
                     Source Code
                   </a>
                 )}
+                {!project.projectlink && !project.githublink && (
+                  <span className="flex items-center gap-1.5 text-xs font-medium text-ink-subtle">
+                    <FiLock className="text-xs" />
+                    {project.statusNote || "Private / Client System (NDA)"}
+                  </span>
+                )}
               </div>
             </div>
           </motion.div>
         ))}
+      </div>
+
+      {/* Industries & Domains Delivered Strip */}
+      <div className="mx-auto mt-14 max-w-5xl text-center">
+        <p className="mb-4 text-xs font-medium uppercase tracking-widest text-ink-subtle">
+          Domains &amp; Production Systems Delivered
+        </p>
+        <div className="flex flex-wrap items-center justify-center gap-2.5">
+          {DOMAINS.map((domain) => (
+            <span
+              key={domain}
+              className="rounded-full border border-line bg-surface px-3.5 py-1.5 text-xs text-ink-muted"
+            >
+              {domain}
+            </span>
+          ))}
+        </div>
       </div>
     </div>
   );

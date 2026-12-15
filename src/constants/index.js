@@ -1,6 +1,13 @@
-import project1 from "../assets/projects/project-1.jpg";
-import project2 from "../assets/projects/project-2.jpg";
-import project3 from "../assets/projects/project-3.jpg";
+import chickmateImg from "../assets/projects/chickmate.png";
+import bismiImg from "../assets/projects/bismi.png";
+import rejoiceImg from "../assets/projects/rejoice.png";
+import orchidsImg from "../assets/projects/orchids.png";
+import insuranceCrmImg from "../assets/projects/Insurance pro crm.png";
+import solarCrmImg from "../assets/projects/solar crm.png";
+import dating1 from "../assets/projects/dating application/1.png";
+import dating2 from "../assets/projects/dating application/2.png";
+import dating3 from "../assets/projects/dating application/3.png";
+import dating4 from "../assets/projects/dating application/4.png";
 
 export const HERO_CONTENT = `Full Stack Developer with 2 years of experience shipping production CRMs, e-commerce platforms, and mobile apps for clients in solar, insurance, retail, healthcare, and hospitality. Comfortable owning features end to end, from database design and API development to deployment.`;
 
@@ -42,45 +49,108 @@ Reached a Lighthouse performance score of 98 through layout optimization and com
 ];
 
 export const PROJECTS = [
+  // CRMs
   {
     title: "Insurance CRM",
-    image: null,
-    badge: "Personal Project",
+    category: "CRMs",
+    image: insuranceCrmImg,
+    badge: "CRM · In Production 8+ Mos",
+    isHighlight: true,
     description:
-      "Full-stack CRM for client onboarding, policy tracking, automated premium reminders, document management, and agent activity monitoring — backed by a relational schema designed in Prisma and PostgreSQL (Neon).",
+      "Full-stack CRM running in production for 8+ months — managing client onboarding, policy tracking, automated premium reminders, document management, and agent activity monitoring with a Prisma + PostgreSQL (Neon) schema.",
     projectlink: null,
     githublink: null,
     technologies: ["React", "Express.js", "Prisma", "PostgreSQL (Neon)"],
   },
   {
+    title: "Solar CRM — Enterprise Operations",
+    category: "CRMs",
+    image: solarCrmImg,
+    badge: "CRM · 200+ Daily Staff",
+    isHighlight: true,
+    description:
+      "Enterprise CRM used daily by 200+ staff — combining geofenced check-in attendance, payroll automation, quotation management, and invoicing in one platform that replaced manual spreadsheets.",
+    projectlink: null,
+    githublink: null,
+    technologies: ["React", "TypeScript", "Node.js", "PostgreSQL", "Prisma"],
+  },
+  {
     title: "Chickmate — Shop Management System",
-    image: project1,
-    badge: "Personal Project",
+    category: "CRMs",
+    image: chickmateImg,
+    badge: "Workflow CRM · Full Stack",
+    isHighlight: false,
     description:
       "End-to-end shop management system covering inventory, orders, invoicing, reports, and automated billing — replacing manual billing and notebooks with a TypeScript React frontend, Node.js backend, and Firebase real-time sync.",
-    projectlink: "https://chickmate.netlify.app/",
-    githublink: "https://github.com/ajithyaasaf/Chickmate",
+    projectlink: null,
+    githublink: null,
     technologies: ["React", "TypeScript", "Node.js", "Firebase", "Tailwind CSS"],
   },
+
+  // Websites
   {
-    title: "TNtrends — E-Commerce Platform",
-    image: project2,
-    badge: "Client Project",
+    title: "Orchids Kids Wear — E-Commerce",
+    category: "Websites",
+    image: orchidsImg,
+    badge: "E-Commerce · Live",
+    isHighlight: true,
     description:
-      "SEO-optimised storefront with Razorpay checkout, product and order management, and a full admin panel — built with Next.js server-side rendering, Express.js, Prisma, and PostgreSQL for fast indexed product pages.",
-    projectlink: "https://tntrends.in/",
+      "Full-featured kids fashion e-commerce storefront with structured product collections, cart and checkout flows, responsive mobile shopping UX, and fast client-side navigation.",
+    projectlink: "https://orchids-main-frontend.vercel.app/",
     githublink: null,
-    technologies: ["Next.js", "Express.js", "Prisma", "PostgreSQL", "Razorpay", "Tailwind CSS"],
+    technologies: ["React", "Next.js", "Tailwind CSS", "Node.js"],
   },
   {
-    title: "Physiotherapy Clinic Website",
-    image: project3,
-    badge: "Internship",
+    title: "Bismi Chicken — Online Ordering",
+    category: "Websites",
+    image: bismiImg,
+    badge: "Ordering Platform · Live",
+    isHighlight: false,
     description:
-      "Complete clinic website with real-time appointment booking, patient record management, and an admin dashboard — built with Firebase Auth and Realtime Database for live synchronisation, reaching a Lighthouse performance score of 98.",
-    projectlink: "https://physiotherapy-c42fd.web.app/",
+      "Modern food ordering website built for fast product browsing, category filtering, and streamlined customer ordering flows with a clean responsive interface.",
+    projectlink: "https://bismi-website.vercel.app/",
     githublink: null,
-    technologies: ["React", "Firebase", "Node.js", "Bootstrap"],
+    technologies: ["React", "Tailwind CSS", "Node.js", "Vercel"],
+  },
+  {
+    title: "Rejoice Tours & Travels",
+    category: "Websites",
+    image: rejoiceImg,
+    badge: "Travel Platform · Live",
+    isHighlight: false,
+    description:
+      "Travel and tour booking website showcasing curated packages, destination itineraries, and inquiry workflows optimised for mobile visitors and lead conversion.",
+    projectlink: "https://rejoice-tours.vercel.app/",
+    githublink: null,
+    technologies: ["React", "Next.js", "Tailwind CSS", "SEO"],
+  },
+
+  // Mobile Apps
+  {
+    title: "HomeClean — On-Demand Services App",
+    category: "Mobile Apps",
+    image: null,
+    badge: "Mobile App · React Native",
+    isHighlight: true,
+    description:
+      "On-demand home cleaning service booking app featuring instant slot scheduling, service catalog, real-time booking status tracking, and seamless mobile checkout workflows.",
+    projectlink: null,
+    githublink: null,
+    technologies: ["React Native", "Node.js", "PostgreSQL", "Prisma"],
+  },
+  {
+    title: "GenZDate — Cross-Platform Dating App",
+    category: "Mobile Apps",
+    image: null,
+    mobileImages: [dating1, dating2, dating3, dating4],
+    badge: "Mobile App · Play Store Testing",
+    isHighlight: true,
+    statusNote: "Google Play Testing Phase · Release Managed",
+    description:
+      "Cross-platform React Native dating app with real-time chat, smart matching, push notifications, geolocation discovery, and Cloudinary uploads. Handled OTA updates and the end-to-end Google Play Console testing & release pipeline.",
+    projectlink: null,
+    githublink: null,
+    technologies: ["React Native", "Node.js", "Prisma", "PostgreSQL", "Redis"],
   },
 ];
 
