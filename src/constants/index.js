@@ -11,6 +11,7 @@ import dating4 from "../assets/projects/dating application/4.png";
 import homeClean1 from "../assets/projects/Home clean/1.jpeg";
 import homeClean2 from "../assets/projects/Home clean/2.jpeg";
 import homeClean3 from "../assets/projects/Home clean/3.jpeg";
+import nkcBuildersImg from "../assets/projects/NKC builders.png";
 
 export const HERO_CONTENT = `Full Stack Developer with 2 years of experience shipping production CRMs, e-commerce platforms, and mobile apps for clients in solar, insurance, retail, healthcare, and hospitality. Comfortable owning features end to end, from database design and API development to deployment.`;
 
@@ -124,6 +125,18 @@ export const PROJECTS = [
     description:
       "Travel and tour booking website showcasing curated packages, destination itineraries, and inquiry workflows optimised for mobile visitors and lead conversion.",
     projectlink: "https://rejoice-tours.vercel.app/",
+    githublink: null,
+    technologies: ["React", "Next.js", "Tailwind CSS", "SEO"],
+  },
+  {
+    title: "NKC Builders — Construction & Real Estate",
+    category: "Websites",
+    image: nkcBuildersImg,
+    badge: "Business Website · Live",
+    isHighlight: false,
+    description:
+      "Corporate construction and real estate website showcasing residential and commercial projects, services, and client inquiry workflows with responsive layouts and technical SEO.",
+    projectlink: "https://www.nkcbuilders.in/",
     githublink: null,
     technologies: ["React", "Next.js", "Tailwind CSS", "SEO"],
   },
